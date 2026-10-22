@@ -9,6 +9,21 @@ if ($ARGV[0] =~ m/.*\.t$/) {
 	exit $?;
 }
 
+if ($ARGV[0] =~ m/models.*\.sql$/ && -f 'dbt_project.yml') {
+	system("dbt run --select $ARGV[0]");
+	exit $?;
+}
+
+if ($ARGV[0] =~ m/seeds.*\.sql$/ && -f 'dbt_project.yml') {
+	system("dbt seed --select $ARGV[0]");
+	exit $?;
+}
+
+if ($ARGV[0] =~ m/tests.*\.sql$/ && -f 'dbt_project.yml') {
+	system("dbt test --store-failures --select $ARGV[0]");
+	exit $?;
+}
+
 if ($ARGV[0] =~ m{(.*)\.c$}) {
 	print `(make $1 && ./$1) 2>&1`;
 	exit $?;

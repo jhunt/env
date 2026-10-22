@@ -153,6 +153,9 @@ map <leader>lp a<C-R>=system("lipsum 20 40")<CR>
 map <leader>lP a<C-R>=system("lipsum 40 120")<CR>
 map <leader>ll a<C-R>=system("lipsum 4 16")<CR>
 
+"""   ;ss
+map <leader>ss :syntax sync fromstart<CR>
+
 """
 """
 """ ###   Whitespace Management   ############################################
@@ -188,6 +191,9 @@ if has("autocmd")
   " Jump to last cursor position, per ~/.viminfo
   au BufReadPost * if line("'\"") > 0 && line("'\"") <= line("$") | exe "normal! g`\"" | endif
 
+  " typescript files are slow without this...
+  au BufNewFile,BufRead *.ts syntax off
+
   " Wrap text in git commit message at 72 characters, as I type.
   au BufNewFile,BufRead *.git/COMMIT_EDITMSG    set tw=72 wrap | call setpos('.', [0, 1, 1, 0])
 
@@ -199,6 +205,9 @@ if has("autocmd")
 
   " Treat *.lsp, *.ll, *.lisp as LISP
   au BufNewFile,BufRead *.lsp,*.ll,*.lisp       set ft=lisp et ts=2 sts=2 sw=2
+
+  " Treat *.sql as SQL
+  au BufNewFile,BufRead *.sql                   set et ts=2 sts=2 sw=2
 
   " Treat *.tt as HTML
   au BufNewFile,BufRead *.jst                   set ft=atlas
@@ -228,6 +237,9 @@ if has("autocmd")
 
   " Rubyists practice the heresy of spaces-over-tabs
   au BufNewFile,BufRead *.rb                    set et ts=2 sts=2 sw=2
+
+  " Pythonistas practice the heresy of spaces-over-tabs
+  au BufNewFile,BufRead *.py                    set et ts=2 sts=2 sw=2
 
   " Treat *.rsc as MikoTik configurations
   au BufRead,BufNewFile *.rsc                   set ft=rsc et ts=2 sts=2 sw=2

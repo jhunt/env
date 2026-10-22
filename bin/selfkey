@@ -6,5 +6,11 @@ trap "rm -rf $KEYS" EXIT TERM INT
 ssh-keygen -t rsa -f $KEYS/sshkey -N '' >/dev/null
 cat $KEYS/sshkey
 echo
+ssh-keygen -e -m pkcs8 -f $KEYS/sshkey
+echo
+# this next part is DESTRUCTIVE
+ssh-keygen -p -m pkcs8 -f $KEYS/sshkey -N '' >/dev/null 2>&1
+cat $KEYS/sshkey
+echo
 cat $KEYS/sshkey.pub
 echo
