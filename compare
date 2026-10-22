@@ -1,0 +1,27 @@
+#!/bin/bash
+set -eu
+# vim:ft=bash
+
+n=0
+for x in bin/*; do
+  if [[ -f "$HOME/$x" ]] && ! diff -q "$x" "$HOME/$x"; then
+    echo $x
+    diff -u $x $HOME/$x
+    n=$(( n + 1 ))
+    echo
+  fi
+done
+pushd dot &>/dev/null
+for x in *; do
+  if [[ -f "$HOME/.$x" ]] && ! diff -q "$x" "$HOME/.$x"; then
+    echo dot/$x
+    diff -u $x $HOME/.$x
+    n=$(( n + 1 ))
+    echo
+  fi
+done
+popd &>/dev/null
+
+if [[ $n -eq 0 ]]; then
+  echo >&2 "host does not differ from repo (nothing to reconcile; that's great!)"
+fi
